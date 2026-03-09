@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Dev Feasibility Study | Premium Dashboard</title>
+    <title>Property Feasibility Study | Premium Dashboard</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
     <div class="dashboard-container">
         <!-- Sidebar Controls -->
         <aside class="sidebar">
             <header>
-                <h1 class="section-title">PRO-DEV</h1>
-                <h2>Feasibility Suite</h2>
+                <h1 class="section-title">LW</h1>
+                <h2>Feasibility Study</h2>
             </header>
 
             <div class="scenarios-panel">
                 <h3>Custom Scenarios</h3>
-                
+
                 <div class="control-group">
                     <div class="label-flex">
                         <label>Price PSF</label>
@@ -48,7 +50,8 @@
                     <div class="label-flex">
                         <label>Total GFA (sqft)</label>
                     </div>
-                    <input type="number" id="input-gfa" value="100000" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                    <input type="number" id="input-gfa" value="100000"
+                        style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
                 </div>
 
                 <div class="control-group" style="margin-top: 2rem;">
@@ -56,7 +59,8 @@
                     <div class="label-flex">
                         <label>Land Size (Acres)</label>
                     </div>
-                    <input type="number" id="input-land-size" value="5" step="0.1" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                    <input type="number" id="input-land-size" value="5" step="0.1"
+                        style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
                 </div>
 
                 <div class="control-group" style="margin-top: 2rem;">
@@ -64,7 +68,8 @@
                     <div class="label-flex">
                         <label>Type of Development</label>
                     </div>
-                    <select id="input-dev-type" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                    <select id="input-dev-type"
+                        style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
                         <option value="residential" style="background: #1e293b;">Residential</option>
                         <option value="commercial" style="background: #1e293b;">Commercial</option>
                         <option value="mixed" style="background: #1e293b;">Mixed Development</option>
@@ -75,10 +80,12 @@
                     <div class="unit-header">
                         <h3>Unit Configuration</h3>
                         <div class="unit-type-counter">
-                            <button type="button" class="btn-unit-control" id="btn-remove-unit" title="Remove Unit Type">-</button>
+                            <button type="button" class="btn-unit-control" id="btn-remove-unit"
+                                title="Remove Unit Type">-</button>
                             <span class="unit-count-display" id="unit-type-count">3</span>
                             <span class="unit-count-label">types</span>
-                            <button type="button" class="btn-unit-control" id="btn-add-unit" title="Add Unit Type">+</button>
+                            <button type="button" class="btn-unit-control" id="btn-add-unit"
+                                title="Add Unit Type">+</button>
                         </div>
                     </div>
                     <div id="unit-types-container">
@@ -93,7 +100,7 @@
                         <span class="input-val"><span id="label-bumi-discount">7</span>%</span>
                     </div>
                     <input type="range" id="input-bumi-discount" min="0" max="20" step="1" value="7">
-                    
+
                     <div class="label-flex" style="margin-top: 0.8rem;">
                         <label>Bumiputra Quota (%)</label>
                         <span class="input-val"><span id="label-bumi-quota">30</span>%</span>
@@ -107,7 +114,7 @@
                         <span class="input-val"><span id="label-early-discount">5</span>%</span>
                     </div>
                     <input type="range" id="input-early-discount" min="0" max="30" step="1" value="5">
-                    
+
                     <div class="label-flex" style="margin-top: 0.8rem;">
                         <label>Early Bird Quota (%)</label>
                         <span class="input-val"><span id="label-early-quota">50</span>%</span>
@@ -132,7 +139,8 @@
                     <h1 style="font-size: 2rem;">Executive Dashboard</h1>
                     <p style="color: var(--text-secondary);">Real-time Development Feasibility Analysis</p>
                 </div>
-                <div id="status-badge" style="padding: 0.5rem 1rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-primary); border-radius: 2rem; color: var(--accent-primary); font-size: 0.8rem; font-weight: 600;">
+                <div id="status-badge"
+                    style="padding: 0.5rem 1rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-primary); border-radius: 2rem; color: var(--accent-primary); font-size: 0.8rem; font-weight: 600;">
                     LIVE ANALYSIS
                 </div>
             </header>
@@ -199,17 +207,22 @@
                         <canvas id="mainChart"></canvas>
                     </div>
                 </div>
-                <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div class="card"
+                    style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
                     <h3>Profit Margin</h3>
                     <div style="width: 100%; height: 250px; position: relative;">
                         <canvas id="marginChart"></canvas>
-                        <div id="margin-label" style="position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; font-weight: 700;">0%</div>
+                        <div id="margin-label"
+                            style="position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; font-weight: 700;">
+                            0%</div>
                     </div>
-                    <p style="color: var(--text-secondary); margin-top: 1rem; text-align: center; font-size: 0.9rem;">Efficiency Index</p>
+                    <p style="color: var(--text-secondary); margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+                        Efficiency Index</p>
                 </div>
             </div>
         </main>
     </div>
     <script src="main.js"></script>
 </body>
+
 </html>
