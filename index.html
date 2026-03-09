@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Dev Feasibility Study | Premium Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <header>
+                <h1 class="section-title">PRO-DEV</h1>
+                <h2>Feasibility Suite</h2>
+            </header>
+
+            <div class="scenarios-panel">
+                <h3>Custom Scenarios</h3>
+                
+                <div class="control-group">
+                    <div class="label-flex">
+                        <label>Price PSF</label>
+                        <span class="input-val">$<span id="label-price">850</span></span>
+                    </div>
+                    <input type="range" id="input-price" min="400" max="2500" step="10" value="850">
+                </div>
+
+                <div class="control-group">
+                    <div class="label-flex">
+                        <label>Construction Cost PSF</label>
+                        <span class="input-val">$<span id="label-construction">350</span></span>
+                    </div>
+                    <input type="range" id="input-construction" min="150" max="800" step="5" value="350">
+                </div>
+
+                <div class="control-group">
+                    <div class="label-flex">
+                        <label>Land Cost PSF</label>
+                        <span class="input-val">$<span id="label-land">200</span></span>
+                    </div>
+                    <input type="range" id="input-land" min="50" max="1500" step="10" value="200">
+                </div>
+
+                <div class="control-group" style="margin-top: 3rem;">
+                    <h3>Project Details</h3>
+                    <div class="label-flex">
+                        <label>Total GFA (sqft)</label>
+                    </div>
+                    <input type="number" id="input-gfa" value="100000" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                </div>
+
+                <div class="control-group" style="margin-top: 2rem;">
+                    <h3>Land Information</h3>
+                    <div class="label-flex">
+                        <label>Land Size (Acres)</label>
+                    </div>
+                    <input type="number" id="input-land-size" value="5" step="0.1" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                </div>
+
+                <div class="control-group" style="margin-top: 2rem;">
+                    <h3>Development Type</h3>
+                    <div class="label-flex">
+                        <label>Type of Development</label>
+                    </div>
+                    <select id="input-dev-type" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.8rem; color: white; border-radius: 0.5rem; outline: none;">
+                        <option value="residential" style="background: #1e293b;">Residential</option>
+                        <option value="commercial" style="background: #1e293b;">Commercial</option>
+                        <option value="mixed" style="background: #1e293b;">Mixed Development</option>
+                    </select>
+                </div>
+
+                <div class="control-group unit-config" style="margin-top: 1.5rem;">
+                    <div class="unit-header">
+                        <h3>Unit Configuration</h3>
+                        <div class="unit-type-counter">
+                            <button type="button" class="btn-unit-control" id="btn-remove-unit" title="Remove Unit Type">-</button>
+                            <span class="unit-count-display" id="unit-type-count">3</span>
+                            <span class="unit-count-label">types</span>
+                            <button type="button" class="btn-unit-control" id="btn-add-unit" title="Add Unit Type">+</button>
+                        </div>
+                    </div>
+                    <div id="unit-types-container">
+                        <!-- Unit types will be generated dynamically -->
+                    </div>
+                </div>
+
+                <div class="control-group" style="margin-top: 2rem;">
+                    <h3>NDV Adjustments</h3>
+                    <div class="label-flex">
+                        <label>Bumiputra Discount (%)</label>
+                        <span class="input-val"><span id="label-bumi-discount">7</span>%</span>
+                    </div>
+                    <input type="range" id="input-bumi-discount" min="0" max="20" step="1" value="7">
+                    
+                    <div class="label-flex" style="margin-top: 0.8rem;">
+                        <label>Bumiputra Quota (%)</label>
+                        <span class="input-val"><span id="label-bumi-quota">30</span>%</span>
+                    </div>
+                    <input type="range" id="input-bumi-quota" min="0" max="100" step="5" value="30">
+                </div>
+
+                <div class="control-group" style="margin-top: 1rem;">
+                    <div class="label-flex">
+                        <label>Early Bird/Normal Discount (%)</label>
+                        <span class="input-val"><span id="label-early-discount">5</span>%</span>
+                    </div>
+                    <input type="range" id="input-early-discount" min="0" max="30" step="1" value="5">
+                    
+                    <div class="label-flex" style="margin-top: 0.8rem;">
+                        <label>Early Bird Quota (%)</label>
+                        <span class="input-val"><span id="label-early-quota">50</span>%</span>
+                    </div>
+                    <input type="range" id="input-early-quota" min="0" max="100" step="5" value="50">
+                </div>
+
+                <div class="control-group" style="margin-top: 1rem;">
+                    <div class="label-flex">
+                        <label>Selling Expenses (% of GDV)</label>
+                        <span class="input-val"><span id="label-selling-exp">3</span>%</span>
+                    </div>
+                    <input type="range" id="input-selling-exp" min="0" max="15" step="0.5" value="3">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <header style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 2rem;">Executive Dashboard</h1>
+                    <p style="color: var(--text-secondary);">Real-time Development Feasibility Analysis</p>
+                </div>
+                <div id="status-badge" style="padding: 0.5rem 1rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-primary); border-radius: 2rem; color: var(--accent-primary); font-size: 0.8rem; font-weight: 600;">
+                    LIVE ANALYSIS
+                </div>
+            </header>
+
+            <!-- Key Metrics Grid -->
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-label">Estimated Gross Revenue</div>
+                    <div class="card-value" id="val-gd-revenue">$0M</div>
+                    <div class="card-trend trend-up">↑ Based on market price</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Total Development Cost</div>
+                    <div class="card-value" id="val-total-cost">$0M</div>
+                    <div class="card-trend trend-down">↓ Incl. Soft Costs (15%)</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Project Net Profit</div>
+                    <div class="card-value" id="val-net-profit" style="color: var(--accent-primary);">$0M</div>
+                    <div class="card-trend" id="trend-profit">ROI: 0%</div>
+                </div>
+            </div>
+
+            <!-- NDV Section -->
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Net Development Value (NDV) Analysis</h3>
+            <div class="card-grid ndv-grid">
+                <div class="card">
+                    <div class="card-label">Total Revenue (GDV)</div>
+                    <div class="card-value" id="val-ndv-gdv">$0M</div>
+                    <div class="card-trend trend-up">Gross Development Value</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Bumiputra Discount</div>
+                    <div class="card-value" id="val-bumi-discount" style="color: #f87171;">-$0M</div>
+                    <div class="card-trend trend-down" id="trend-bumi">7% × 30% units</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Early Bird/Normal Discount</div>
+                    <div class="card-value" id="val-early-discount" style="color: #f87171;">-$0M</div>
+                    <div class="card-trend trend-down" id="trend-early">5% × 50% units</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Selling Expenses</div>
+                    <div class="card-value" id="val-selling-exp" style="color: #f87171;">-$0M</div>
+                    <div class="card-trend trend-down" id="trend-selling">3% of GDV</div>
+                </div>
+                <div class="card highlight-card">
+                    <div class="card-label">Net Development Value (NDV)</div>
+                    <div class="card-value" id="val-ndv" style="color: #4ade80;">$0M</div>
+                    <div class="card-trend trend-up" id="trend-ndv">Effective Revenue</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">Total Sellable Units</div>
+                    <div class="card-value" id="val-total-units">0</div>
+                    <div class="card-trend" id="trend-total-sqft">0 sqft NFA</div>
+                </div>
+            </div>
+
+            <!-- Visualizations -->
+            <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem;">
+                <div class="card">
+                    <h3>Cost vs Revenue Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <h3>Profit Margin</h3>
+                    <div style="width: 100%; height: 250px; position: relative;">
+                        <canvas id="marginChart"></canvas>
+                        <div id="margin-label" style="position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; font-weight: 700;">0%</div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 1rem; text-align: center; font-size: 0.9rem;">Efficiency Index</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
